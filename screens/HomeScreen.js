@@ -8,9 +8,10 @@ const MENU_ITEMS = [
 	{ label: '📈 Analytics', route: 'analysis' },
 	{ label: '⚙️ Settings', route: null },
 	{ label: '👤 Profile', route: 'profile' },
+	{ label: '🚪 Logout', route: 'logout' },
 ];
 
-const HomeScreen = ({ onNavigate }) => {
+const HomeScreen = ({ onNavigate, onLogout }) => {
 	const [menuOpen, setMenuOpen] = useState(false);
 	const anim = useRef(new Animated.Value(0)).current;
 
@@ -195,7 +196,11 @@ const HomeScreen = ({ onNavigate }) => {
 									}`}
 									onPress={() => {
 										setMenuOpen(false);
-										if (onNavigate && item.route) {
+										if (item.route === 'logout') {
+											if (onLogout) {
+												onLogout();
+											}
+										} else if (onNavigate && item.route) {
 											onNavigate(item.route);
 										}
 									}}

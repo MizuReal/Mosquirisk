@@ -9,13 +9,15 @@
     "web": "expo start --web"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.91.1",
     "expo": "~54.0.31",
     "expo-image-picker": "~17.0.10",
     "expo-status-bar": "~3.0.9",
     "lottie-react-native": "~7.3.1",
     "nativewind": "^4.2.1",
     "react": "19.1.0",
-    "react-native": "0.81.5"
+    "react-native": "0.81.5",
+    "react-native-url-polyfill": "^3.0.0"
   },
   "private": true,
   "devDependencies": {
